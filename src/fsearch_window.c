@@ -916,7 +916,7 @@ on_drag(FsearchListView *lv, gdouble x, gdouble y, gpointer user_data) {
     GdkEvent *event = gtk_get_current_event();
     gtk_drag_begin_with_coordinates(GTK_WIDGET(lv),
                                     target_list,
-                                    GDK_ACTION_COPY,
+                                    GDK_ACTION_COPY | GDK_ACTION_MOVE,
                                     GDK_BUTTON_PRIMARY,
                                     event,
                                     (gint)x,
