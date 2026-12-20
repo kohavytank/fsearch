@@ -928,11 +928,6 @@ on_drag(FsearchListView *lv, gdouble x, gdouble y, gpointer user_data) {
 }
 
 static void
-on_drag_icon_drag_end(GdkDragContext *context, gpointer user_data) {
-    gtk_widget_destroy(GTK_WIDGET(user_data));
-}
-
-static void
 on_drag_begin(GtkWidget *widget, GdkDragContext *context, gpointer user_data) {
     FsearchApplicationWindow *win = FSEARCH_APPLICATION_WINDOW(user_data);
     const guint num_selected = fsearch_application_window_get_num_selected(win);
@@ -973,8 +968,8 @@ on_drag_begin(GtkWidget *widget, GdkDragContext *context, gpointer user_data) {
     }
 
     gtk_widget_show_all(box);
+    // GTK puts the icon into its drag window, which owns the floating box and frees it when the drag ends
     gtk_drag_set_icon_widget(context, box, 8, 8);
-    g_signal_connect(context, "drag-end", G_CALLBACK(on_drag_icon_drag_end), box);
 }
 
 static void
