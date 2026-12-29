@@ -1173,6 +1173,10 @@ on_fsearch_list_view_bin_drag_gesture_update(GtkGestureDrag *gesture,
 
     if (view->drag_possible) {
         if (!view->drag_initiated) {
+            // Small pointer movements during a click must not start a drag and drop operation
+            if (!gtk_drag_check_threshold(GTK_WIDGET(view), 0, 0, (gint)offset_x, (gint)offset_y)) {
+                return;
+            }
             view->drag_initiated = TRUE;
             // The drag and drop operation will handle the button release. Don't collapse the
             // selection to a single row in that case.
